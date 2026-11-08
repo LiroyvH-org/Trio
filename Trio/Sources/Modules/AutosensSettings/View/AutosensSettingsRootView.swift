@@ -86,17 +86,10 @@ extension AutosensSettings {
                     HStack {
                         Text("Calculated Sensitivity")
                         Spacer()
-                        if state.units == .mgdL {
-                            Text(
-                                !state.settingsManager.preferences
-                                    .useNewFormula ? newISF!.description : (dynamicISF ?? 0).description
-                            )
-                        } else {
-                            Text((
-                                !state.settingsManager.preferences
-                                    .useNewFormula ? newISF!.formattedAsMmolL : dynamicISF?.decimalValue.formattedAsMmolL
-                            ) ?? "0")
-                        }
+                        Text(
+                            (!state.settingsManager.preferences.useNewFormula ? newISF! : dynamicISF?.decimalValue ?? 0)
+                                .formattedISF(for: state.units)
+                        )
                         Text(state.units.rawValue + "/U").foregroundColor(.secondary)
                     }
 
@@ -107,6 +100,8 @@ extension AutosensSettings {
                         .font(.footnote)
                         .foregroundColor(.secondary)
                         .lineLimit(nil)
+                        .multilineTextAlignment(.leading)
+                        .fixedSize(horizontal: false, vertical: true)
                         Spacer()
                         Button(
                             action: {
